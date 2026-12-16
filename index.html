@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#E8D3A2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>The Golden Chapter</title>
+
+  <!-- Google Fonts: Elegant Editorial Serif + Delicate Handwritten Script + Clean UI Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="theme-champagne">
+  <!-- SVG Filters & Reusable Metallic Gradients / Botanical Definitions -->
+  <svg class="svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <!-- Subtle Cotton Paper Grain Filter -->
+      <filter id="paper-texture" x="0%" y="0%" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" result="noise" />
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.045 0" in="noise" result="coloredNoise" />
+        <feComposite operator="in" in2="SourceGraphic" />
+      </filter>
+
+      <!-- Embossed Gold Foil Gradient -->
+      <linearGradient id="gold-foil" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#FFF5D6" />
+        <stop offset="22%" stop-color="#E6C370" />
+        <stop offset="48%" stop-color="#C9993E" />
+        <stop offset="72%" stop-color="#F6DE9B" />
+        <stop offset="100%" stop-color="#9E7124" />
+      </linearGradient>
+
+      <linearGradient id="gold-foil-soft" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F9E9BC" />
+        <stop offset="50%" stop-color="#D5AC58" />
+        <stop offset="100%" stop-color="#B0812F" />
+      </linearGradient>
+
+      <!-- Champagne Satin Ribbon Gradient -->
+      <linearGradient id="satin-ribbon-h" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#D8BA82" />
+        <stop offset="25%" stop-color="#F7EBD1" />
+        <stop offset="52%" stop-color="#E2C792" />
+        <stop offset="80%" stop-color="#F5E6C5" />
+        <stop offset="100%" stop-color="#B99455" />
+      </linearGradient>
+
+      <linearGradient id="satin-ribbon-v" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#C5A265" />
+        <stop offset="28%" stop-color="#F8EED8" />
+        <stop offset="55%" stop-color="#DFC28C" />
+        <stop offset="82%" stop-color="#F5E7C8" />
+        <stop offset="100%" stop-color="#B38C4D" />
+      </linearGradient>
+
+      <!-- Wax Seal Deep Gold Relief -->
+      <radialGradient id="wax-gold" cx="38%" cy="32%" r="68%">
+        <stop offset="0%" stop-color="#FFEFA8" />
+        <stop offset="30%" stop-color="#DFB451" />
+        <stop offset="68%" stop-color="#B58429" />
+        <stop offset="92%" stop-color="#8D6118" />
+        <stop offset="100%" stop-color="#6F490E" />
+      </radialGradient>
+
+      <!-- Baby's-Breath Sprig Reusable Group -->
+      <g id="babys-breath-sprig">
+        <path d="M10,120 C22,92 38,68 62,42 M30,84 C18,68 15,52 18,34 M42,66 C58,58 76,55 92,46 M50,54 C46,36 52,20 62,10 M24,96 C42,92 58,95 74,88"
+              fill="none" stroke="#9B9E83" stroke-width="1.35" stroke-linecap="round" opacity="0.88" />
+        <!-- Tiny ivory blossoms -->
+        <g fill="#FFFDF8" stroke="#E8DEC8" stroke-width="0.6">
+          <circle cx="62" cy="42" r="4.8" /><circle cx="58" cy="39" r="3" fill="#FFF9EC" />
+          <circle cx="62" cy="10" r="4.5" /><circle cx="65" cy="14" r="2.8" fill="#F8EED8" />
+          <circle cx="18" cy="34" r="4.4" /><circle cx="14" cy="38" r="2.6" />
+          <circle cx="92" cy="46" r="4.8" /><circle cx="88" cy="42" r="2.8" />
+          <circle cx="74" cy="88" r="4.5" /><circle cx="78" cy="84" r="2.7" />
+          <circle cx="34" cy="54" r="3.8" /><circle cx="48" cy="24" r="3.6" />
+          <circle cx="76" cy="28" r="4.2" /><circle cx="45" cy="78" r="3.4" />
+          <circle cx="24" cy="64" r="3.7" /><circle cx="82" cy="64" r="3.5" />
+        </g>
+        <!-- Tiny golden flower centers -->
+        <g fill="#DFBE74">
+          <circle cx="62" cy="42" r="1.2" /><circle cx="62" cy="10" r="1.1" />
+          <circle cx="18" cy="34" r="1.1" /><circle cx="92" cy="46" r="1.2" />
+          <circle cx="74" cy="88" r="1.1" /><circle cx="76" cy="28" r="1" />
+        </g>
+      </g>
+
+      <!-- Delicate Corner Floral Flourish (Gold & Ivory) -->
+      <g id="corner-floral">
+        <path d="M4,68 C8,42 22,22 48,10 C62,4 78,4 94,6" fill="none" stroke="url(#gold-foil-soft)" stroke-width="1.4" stroke-linecap="round" />
+        <path d="M12,56 C24,42 36,30 56,22" fill="none" stroke="url(#gold-foil-soft)" stroke-width="1" stroke-linecap="round" opacity="0.75" />
+        <path d="M16,42 C10,30 14,18 24,14 C28,24 24,36 16,42 Z" fill="rgba(255,250,238,0.8)" stroke="url(#gold-foil-soft)" stroke-width="0.9" />
+        <path d="M36,24 C32,12 42,4 52,6 C50,16 44,24 36,24 Z" fill="rgba(255,250,238,0.85)" stroke="url(#gold-foil-soft)" stroke-width="0.9" />
+        <circle cx="24" cy="24" r="6" fill="#FFFDF7" stroke="url(#gold-foil)" stroke-width="1.1" />
+        <circle cx="24" cy="24" r="2.2" fill="#D5A64C" />
+        <circle cx="44" cy="14" r="3.4" fill="#FFF9EE" stroke="url(#gold-foil-soft)" stroke-width="0.8" />
+        <circle cx="14" cy="48" r="3.2" fill="#FFF9EE" stroke="url(#gold-foil-soft)" stroke-width="0.8" />
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Ambient Paper Grain + Warm Lighting Overlay -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="warm-spotlight"></div>
+    <div class="paper-grain-overlay"></div>
+  </div>
+
+  <!-- Full-Screen Procedural Particle, Star, Petal & Butterfly Canvas -->
+  <canvas id="atmosphere-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Floating Audio Toggle -->
+  <button id="audio-toggle" class="audio-pill" type="button" aria-label="Toggle gentle chime sound" aria-pressed="false" title="Sound">
+    <span class="audio-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+        <path class="audio-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path class="audio-wave" d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+      </svg>
+    </span>
+    <span class="audio-label">Chimes</span>
+  </button>
+
+  <!-- Main Story Stage -->
+  <main id="story-stage" class="story-stage">
+
+    <!-- =====================================================
+         SCREEN 1: THE OPENING ENVELOPE + SCREEN 2: PASSWORD CARD
+         ===================================================== -->
+    <section id="screen-envelope" class="screen screen--active" aria-label="Opening Gift Envelope">
+      <div class="envelope-stage">
+        <header class="opening-caption" id="opening-caption">
+          <p class="eyebrow-script">The Golden Chapter</p>
+          <h1 class="opening-title">A Little Surprise Awaits You</h1>
+        </header>
+
+        <!-- 3D Layered Luxury Envelope Assembly -->
+        <div class="envelope-wrapper" id="envelope-wrapper">
+          <!-- Back Floral Baby's-Breath Halo -->
+          <svg class="envelope-floral envelope-floral--top-left" viewBox="0 0 110 130" aria-hidden="true">
+            <use href="#babys-breath-sprig" />
+          </svg>
+          <svg class="envelope-floral envelope-floral--bottom-right" viewBox="0 0 110 130" aria-hidden="true">
+            <use href="#babys-breath-sprig" />
+          </svg>
+
+          <!-- The 3D Envelope Body -->
+          <div class="envelope-3d" id="envelope-3d" role="button" tabindex="0" aria-label="Tap to open the golden envelope">
+            <!-- Back Interior Pocket Wall -->
+            <div class="envelope-back">
+              <div class="envelope-liner-pattern"></div>
+            </div>
+
+            <!-- SCREEN 2: PASSWORD CARD (Nested inside the envelope pocket, slides out on tap) -->
+            <div class="password-card" id="password-card" aria-hidden="true">
+              <div class="password-card-inner">
+                <svg class="card-corner card-corner--tl" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+                <svg class="card-corner card-corner--br" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+
+                <div class="card-crest" aria-hidden="true">✦</div>
+                <p class="card-script">Sealed with Love</p>
+                <h2 class="card-heading">Enter Your Passcode</h2>
+                <p class="card-subcopy">A private keepsake prepared just for you</p>
+
+                <form id="password-form" class="password-form" novalidate>
+                  <div class="input-group">
+                    <input
+                      id="password-input"
+                      type="password"
+                      inputmode="text"
+                      autocomplete="off"
+                      autocapitalize="characters"
+                      spellcheck="false"
+                      placeholder="Enter passcode…"
+                      aria-label="Enter passcode"
+                    />
+                    <button type="button" id="toggle-password-vis" class="vis-btn" aria-label="Show passcode">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                      </svg>
+                    </button>
+                  </div>
+                  <p id="password-error" class="password-error" role="alert" aria-live="polite"></p>
+                  <button type="submit" id="password-submit" class="btn-gold btn-gold--full">
+                    <span>Unlock Surprise</span>
+                    <span class="btn-sheen" aria-hidden="true"></span>
+                  </button>
+                </form>
+
+                <button type="button" id="password-hint-btn" class="hint-link">Need a little hint?</button>
+                <p id="password-hint-text" class="hint-text" hidden></p>
+              </div>
+            </div>
+
+            <!-- Envelope Front Folds (Realistic Layered SVG Pocket) -->
+            <div class="envelope-pocket">
+              <svg class="envelope-pocket-svg" viewBox="0 0 360 240" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ivory-left" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FCF8EF" />
+                    <stop offset="100%" stop-color="#EFE4CE" />
+                  </linearGradient>
+                  <linearGradient id="ivory-right" x1="100%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FAF4E7" />
+                    <stop offset="100%" stop-color="#EAE0C8" />
+                  </linearGradient>
+                  <linearGradient id="ivory-bottom" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#FFFDF8" />
+                    <stop offset="65%" stop-color="#F6EEDD" />
+                    <stop offset="100%" stop-color="#E7D8B8" />
+                  </linearGradient>
+                  <filter id="fold-shadow" x="-10%" y="-10%" width="120%" height="120%">
+                    <feDropShadow dx="0" dy="-2" stdDeviation="4" flood-color="#7B5E2A" flood-opacity="0.16" />
+                  </filter>
+                </defs>
+                <!-- Left & Right Triangular Flaps -->
+                <polygon points="0,0 185,132 0,240" fill="url(#ivory-left)" stroke="#E3D2B0" stroke-width="0.8" />
+                <polygon points="360,0 175,132 360,240" fill="url(#ivory-right)" stroke="#E3D2B0" stroke-width="0.8" />
+                <!-- Bottom Pointed Pocket Flap -->
+                <path d="M0,240 L166,118 Q180,108 194,118 L360,240 Z" fill="url(#ivory-bottom)" stroke="url(#gold-foil-soft)" stroke-width="0.9" filter="url(#fold-shadow)" />
+              </svg>
+            </div>
+
+            <!-- Satin Ribbon Assembly (Crossed Bands + Sculpted Bow) -->
+            <div class="satin-ribbon-wrap" id="satin-ribbon" aria-hidden="true">
+              <div class="ribbon-band ribbon-band--vertical"></div>
+              <div class="ribbon-band ribbon-band--horizontal"></div>
+              <svg class="ribbon-bow" viewBox="0 0 180 95">
+                <!-- Left & Right Flowing Ribbon Tails -->
+                <path d="M88,46 C72,62 52,78 24,88 C36,80 42,72 46,66 C60,58 76,50 88,46 Z" fill="url(#satin-ribbon-h)" stroke="#B58E4C" stroke-width="0.6" />
+                <path d="M92,46 C108,62 128,78 156,88 C144,80 138,72 134,66 C120,58 104,50 92,46 Z" fill="url(#satin-ribbon-h)" stroke="#B58E4C" stroke-width="0.6" />
+                <!-- Left Satin Bow Loop -->
+                <path d="M86,44 C64,14 20,14 22,42 C24,62 66,54 86,44 Z" fill="url(#satin-ribbon-h)" stroke="#B79252" stroke-width="0.8" />
+                <path d="M82,43 C62,28 36,30 34,41 C38,48 64,48 82,43 Z" fill="rgba(148,109,46,0.2)" />
+                <!-- Right Satin Bow Loop -->
+                <path d="M94,44 C116,14 160,14 158,42 C156,62 114,54 94,44 Z" fill="url(#satin-ribbon-h)" stroke="#B79252" stroke-width="0.8" />
+                <path d="M98,43 C118,28 144,30 146,41 C142,48 116,48 98,43 Z" fill="rgba(148,109,46,0.2)" />
+                <!-- Center Knot -->
+                <rect x="81" y="34" width="18" height="20" rx="7" fill="url(#satin-ribbon-v)" stroke="#A98240" stroke-width="0.8" />
+              </svg>
+            </div>
+
+            <!-- 3D Top Pointed Flap (Lifts upward on open) -->
+            <div class="envelope-flap" id="envelope-flap" aria-hidden="true">
+              <div class="envelope-flap-front">
+                <svg viewBox="0 0 360 155" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="ivory-top-flap" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#FFFDF8" />
+                      <stop offset="70%" stop-color="#F6EEDC" />
+                      <stop offset="100%" stop-color="#E8D8B8" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M0,0 L360,0 L194,138 Q180,149 166,138 Z" fill="url(#ivory-top-flap)" stroke="url(#gold-foil-soft)" stroke-width="1" />
+                  <!-- Delicate inner embossed hairline -->
+                  <path d="M18,7 L342,7 L189,129 Q180,136 171,129 Z" fill="none" stroke="url(#gold-foil)" stroke-width="0.7" opacity="0.6" />
+                </svg>
+              </div>
+              <div class="envelope-flap-back">
+                <svg viewBox="0 0 360 155" preserveAspectRatio="none">
+                  <path d="M0,0 L360,0 L194,138 Q180,149 166,138 Z" fill="#EFE2C4" stroke="url(#gold-foil)" stroke-width="1.2" />
+                  <path d="M22,10 L338,10 L189,126 Q180,133 171,126 Z" fill="none" stroke="#C89B42" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.65" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- Embossed Gold Wax Seal (Breaks into two halves on tap) -->
+            <div class="wax-seal-wrap" id="wax-seal" aria-hidden="true">
+              <!-- Left Half of Wax Seal -->
+              <svg class="wax-half wax-half--left" viewBox="0 0 110 110">
+                <clipPath id="wax-clip-left">
+                  <path d="M0,0 L56,0 L52,32 L59,54 L51,78 L56,110 L0,110 Z" />
+                </clipPath>
+                <g clip-path="url(#wax-clip-left)">
+                  <path d="M55,8 C66,7 77,11 85,18 C95,25 102,38 101,51 C103,63 97,76 89,86 C81,96 68,103 55,101 C42,103 28,97 20,88 C11,79 7,65 9,53 C7,40 12,26 22,18 C31,10 43,7 55,8 Z"
+                        fill="url(#wax-gold)" stroke="#6F490E" stroke-width="1.2" />
+                  <circle cx="55" cy="54" r="31" fill="none" stroke="#FCE79C" stroke-width="1.4" opacity="0.7" />
+                  <circle cx="55" cy="54" r="28" fill="none" stroke="#7A5012" stroke-width="1.2" opacity="0.5" />
+                  <!-- Embossed Heart & Crown Motif -->
+                  <path d="M55,67 C42,57 38,49 43,43 C47,39 53,41 55,46 C57,41 63,39 67,43 C72,49 68,57 55,67 Z"
+                        fill="none" stroke="#FFF2BE" stroke-width="2" />
+                </g>
+              </svg>
+              <!-- Right Half of Wax Seal -->
+              <svg class="wax-half wax-half--right" viewBox="0 0 110 110">
+                <clipPath id="wax-clip-right">
+                  <path d="M56,0 L110,0 L110,110 L56,110 L51,78 L59,54 L52,32 Z" />
+                </clipPath>
+                <g clip-path="url(#wax-clip-right)">
+                  <path d="M55,8 C66,7 77,11 85,18 C95,25 102,38 101,51 C103,63 97,76 89,86 C81,96 68,103 55,101 C42,103 28,97 20,88 C11,79 7,65 9,53 C7,40 12,26 22,18 C31,10 43,7 55,8 Z"
+                        fill="url(#wax-gold)" stroke="#6F490E" stroke-width="1.2" />
+                  <circle cx="55" cy="54" r="31" fill="none" stroke="#FCE79C" stroke-width="1.4" opacity="0.7" />
+                  <circle cx="55" cy="54" r="28" fill="none" stroke="#7A5012" stroke-width="1.2" opacity="0.5" />
+                  <path d="M55,67 C42,57 38,49 43,43 C47,39 53,41 55,46 C57,41 63,39 67,43 C72,49 68,57 55,67 Z"
+                        fill="none" stroke="#FFF2BE" stroke-width="2" />
+                </g>
+              </svg>
+              <!-- Glowing fracture line -->
+              <svg class="wax-crack-glow" viewBox="0 0 110 110">
+                <path d="M55,10 L52,32 L59,54 L51,78 L55,100" fill="none" stroke="#FFFBE2" stroke-width="2.6" stroke-linecap="round" />
+              </svg>
+            </div>
+
+            <!-- Baby's-Breath Sprig Tucked Under Seal -->
+            <svg class="envelope-seal-sprig" viewBox="0 0 110 130" aria-hidden="true">
+              <use href="#babys-breath-sprig" />
+            </svg>
+          </div>
+        </div>
+
+        <button type="button" id="tap-to-open-btn" class="tap-prompt">
+          <span class="tap-dot" aria-hidden="true"></span>
+          <span>Tap to open</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCREEN 3: WELCOME
+         ===================================================== -->
+    <section id="screen-welcome" class="screen" aria-label="Welcome" hidden>
+      <div class="luxury-panel luxury-panel--welcome">
+        <svg class="panel-corner panel-corner--tl" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+        <svg class="panel-corner panel-corner--tr" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+        <svg class="panel-corner panel-corner--bl" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+        <svg class="panel-corner panel-corner--br" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+
+        <p class="welcome-kicker">Chapter One</p>
+        <h2 id="welcome-headline" class="welcome-headline"></h2>
+        <div class="gold-divider" aria-hidden="true"><span>✦</span></div>
+        <p id="welcome-body" class="welcome-body"></p>
+
+        <button type="button" id="welcome-start-btn" class="btn-gold">
+          <span>Let’s begin →</span>
+          <span class="btn-sheen" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCREEN 4: INTERACTIVE QUIZ (10 QUESTIONS)
+         ===================================================== -->
+    <section id="screen-quiz" class="screen" aria-label="Interactive Quiz" hidden>
+      <div class="quiz-shell">
+        <header class="quiz-header">
+          <div class="quiz-meta">
+            <button type="button" id="quiz-back-btn" class="quiz-back" aria-label="Previous question" hidden>← Back</button>
+            <span id="quiz-progress-label" class="quiz-progress-label">QUESTION 01 / 10</span>
+          </div>
+          <div class="quiz-progress-track" aria-hidden="true">
+            <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+          </div>
+        </header>
+
+        <div id="quiz-card" class="quiz-card">
+          <svg class="panel-corner panel-corner--tl" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+          <svg class="panel-corner panel-corner--br" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+
+          <p id="quiz-number-script" class="quiz-script-tag">Question One</p>
+          <h2 id="quiz-question-text" class="quiz-question"></h2>
+
+          <div id="quiz-options" class="quiz-options" role="radiogroup" aria-labelledby="quiz-question-text"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCREEN 5: GOLDEN COUNTDOWN
+         ===================================================== -->
+    <section id="screen-countdown" class="screen" aria-label="Golden Countdown" hidden>
+      <div class="countdown-stage">
+        <div class="countdown-halo countdown-halo--outer" aria-hidden="true"></div>
+        <div class="countdown-halo countdown-halo--inner" aria-hidden="true"></div>
+        <p id="countdown-lead" class="countdown-lead"></p>
+        <div id="countdown-number" class="countdown-number" aria-live="polite">3</div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCREEN 6: BABY REVEAL (FLORAL BLOOM)
+         ===================================================== -->
+    <section id="screen-reveal" class="screen" aria-label="Baby Reveal" hidden>
+      <div class="reveal-stage" id="reveal-stage">
+        <!-- Blooming Floral Wreath (Animated SVG Blossoms) -->
+        <div class="bloom-wreath" id="bloom-wreath" aria-hidden="true">
+          <svg class="bloom-svg" viewBox="-40 -40 480 480">
+            <!-- Center Expanding Botanical Halo -->
+            <g class="bloom-ring bloom-ring--outer">
+              <circle cx="200" cy="200" r="186" fill="none" stroke="url(#gold-foil)" stroke-width="1" stroke-dasharray="4 6" opacity="0.72" />
+              <circle cx="200" cy="200" r="170" fill="none" stroke="url(#gold-foil-soft)" stroke-width="0.75" opacity="0.6" />
+            </g>
+            <!-- Top, Bottom, & Diagonal Detailed Multi-Petal Blossoms -->
+            <g class="bloom-flower bloom-flower--top" transform="translate(200, 12) scale(1.22)">
+              <path d="M0,0 C-18,-26 -6,-44 0,-48 C6,-44 18,-26 0,0 Z" class="petal-fill-primary" />
+              <path d="M0,0 C-30,-14 -32,6 -22,18 C-10,16 -4,6 0,0 Z" class="petal-fill-secondary" />
+              <path d="M0,0 C30,-14 32,6 22,18 C10,16 4,6 0,0 Z" class="petal-fill-secondary" />
+              <path d="M0,0 C-14,-34 14,-34 0,0 Z" class="petal-fill-accent" />
+              <circle cx="0" cy="-6" r="5" fill="url(#gold-foil)" />
+            </g>
+            <g class="bloom-flower bloom-flower--bottom" transform="translate(200, 388) rotate(180) scale(1.22)">
+              <path d="M0,0 C-18,-26 -6,-44 0,-48 C6,-44 18,-26 0,0 Z" class="petal-fill-primary" />
+              <path d="M0,0 C-30,-14 -32,6 -22,18 C-10,16 -4,6 0,0 Z" class="petal-fill-secondary" />
+              <path d="M0,0 C30,-14 32,6 22,18 C10,16 4,6 0,0 Z" class="petal-fill-secondary" />
+              <path d="M0,0 C-14,-34 14,-34 0,0 Z" class="petal-fill-accent" />
+              <circle cx="0" cy="-6" r="5" fill="url(#gold-foil)" />
+            </g>
+            <g class="bloom-flower bloom-flower--tl" transform="translate(54, 48) rotate(-40) scale(1.08)">
+              <path d="M0,0 C-16,-24 -5,-40 0,-44 C5,-40 16,-24 0,0 Z" class="petal-fill-secondary" />
+              <path d="M0,0 C-26,-12 -28,5 -20,15 C-9,13 -4,5 0,0 Z" class="petal-fill-primary" />
+              <path d="M0,0 C26,-12 28,5 20,15 C9,13 4,5 0,0 Z" class="petal-fill-primary" />
+              <circle cx="0" cy="-5" r="4.5" fill="url(#gold-foil)" />
+            </g>
+            <g class="bloom-flower bloom-flower--tr" transform="translate(346, 48) rotate(40) scale(1.08)">
+              <path d="M0,0 C-16,-24 -5,-40 0,-44 C5,-40 16,-24 0,0 Z" class="petal-fill-secondary" />
+              <path d="M0,0 C-26,-12 -28,5 -20,15 C-9,13 -4,5 0,0 Z" class="petal-fill-primary" />
+              <path d="M0,0 C26,-12 28,5 20,15 C9,13 4,5 0,0 Z" class="petal-fill-primary" />
+              <circle cx="0" cy="-5" r="4.5" fill="url(#gold-foil)" />
+            </g>
+            <g class="bloom-flower bloom-flower--bl" transform="translate(54, 352) rotate(-140) scale(1.08)">
+              <path d="M0,0 C-16,-24 -5,-40 0,-44 C5,-40 16,-24 0,0 Z" class="petal-fill-secondary" />
+              <path d="M0,0 C-26,-12 -28,5 -20,15 C-9,13 -4,5 0,0 Z" class="petal-fill-primary" />
+              <path d="M0,0 C26,-12 28,5 20,15 C9,13 4,5 0,0 Z" class="petal-fill-primary" />
+              <circle cx="0" cy="-5" r="4.5" fill="url(#gold-foil)" />
+            </g>
+            <g class="bloom-flower bloom-flower--br" transform="translate(346, 352) rotate(140) scale(1.08)">
+              <path d="M0,0 C-16,-24 -5,-40 0,-44 C5,-40 16,-24 0,0 Z" class="petal-fill-secondary" />
+              <path d="M0,0 C-26,-12 -28,5 -20,15 C-9,13 -4,5 0,0 Z" class="petal-fill-primary" />
+              <path d="M0,0 C26,-12 28,5 20,15 C9,13 4,5 0,0 Z" class="petal-fill-primary" />
+              <circle cx="0" cy="-5" r="4.5" fill="url(#gold-foil)" />
+            </g>
+            <!-- Delicate Leaves & Gold Buds -->
+            <g class="bloom-leaves" stroke="url(#gold-foil-soft)" stroke-width="1" fill="none">
+              <path d="M110,22 C128,12 145,16 154,30 C138,36 122,32 110,22 Z" class="leaf-fill" />
+              <path d="M290,22 C272,12 255,16 246,30 C262,36 278,32 290,22 Z" class="leaf-fill" />
+              <path d="M110,378 C128,388 145,384 154,370 C138,364 122,368 110,378 Z" class="leaf-fill" />
+              <path d="M290,378 C272,388 255,384 246,370 C262,364 278,368 290,378 Z" class="leaf-fill" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="reveal-card">
+          <p id="reveal-eyebrow" class="reveal-eyebrow"></p>
+          <h2 id="reveal-headline" class="reveal-headline"></h2>
+          <div class="gold-divider" aria-hidden="true"><span>♡</span></div>
+          <p id="reveal-subtext" class="reveal-subtext"></p>
+
+          <button type="button" id="reveal-next-btn" class="btn-gold">
+            <span>Read Your Little Poem →</span>
+            <span class="btn-sheen" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCREEN 7: BABY'S POEM (SEPARATE STORYBOOK PAGE)
+         ===================================================== -->
+    <section id="screen-poem" class="screen" aria-label="Baby's Poem" hidden>
+      <article class="poem-book-page">
+        <svg class="panel-corner panel-corner--tl" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+        <svg class="panel-corner panel-corner--tr" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+        <svg class="panel-corner panel-corner--bl" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+        <svg class="panel-corner panel-corner--br" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+
+        <header class="poem-header">
+          <p id="poem-dedication" class="poem-dedication">A Whisper From Your Little One</p>
+          <!-- Shown only when outcome is neutral surprise so both supplied poems remain accessible verbatim -->
+          <div id="poem-neutral-switcher" class="poem-switcher" hidden>
+            <button type="button" class="poem-tab is-active" data-poem="girl">For a Little Girl</button>
+            <button type="button" class="poem-tab" data-poem="boy">For a Little Boy</button>
+          </div>
+        </header>
+
+        <div id="poem-content" class="poem-content"></div>
+
+        <footer class="poem-footer">
+          <button type="button" id="poem-next-btn" class="btn-gold">
+            <span>Turn the Page →</span>
+            <span class="btn-sheen" aria-hidden="true"></span>
+          </button>
+        </footer>
+      </article>
+    </section>
+
+    <!-- =====================================================
+         SCREEN 8: FAREWELL STORYBOOK (REALISTIC 3D BOOK)
+         ===================================================== -->
+    <section id="screen-storybook" class="screen" aria-label="Farewell Storybook" hidden>
+      <div class="storybook-container">
+        <div class="storybook-3d" id="storybook-3d">
+          <!-- Inner Ivory Parchment Page (Revealed when cover turns open) -->
+          <div class="book-inner-page" id="book-inner-page">
+            <div class="book-spine-shadow" aria-hidden="true"></div>
+            <svg class="panel-corner panel-corner--tl" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+            <svg class="panel-corner panel-corner--tr" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+            <svg class="panel-corner panel-corner--bl" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+            <svg class="panel-corner panel-corner--br" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+
+            <div class="book-page-scroll">
+              <p class="book-chapter-kicker">With All Our Love</p>
+              <div id="farewell-message-body" class="farewell-message-body"></div>
+              <div class="book-end-action">
+                <button type="button" id="storybook-next-btn" class="btn-gold">
+                  <span>Continue →</span>
+                  <span class="btn-sheen" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Intermediate Turning Parchment Sheet (enhances realistic page-turn depth) -->
+          <div class="book-turning-sheet" aria-hidden="true"></div>
+
+          <!-- Ivory & Embossed Gold Hardcover (Swings open left-to-right on tap) -->
+          <div class="book-cover" id="book-cover" role="button" tabindex="0" aria-label="Open storybook">
+            <div class="book-cover-front">
+              <div class="book-cover-spine" aria-hidden="true"></div>
+              <div class="book-cover-frame">
+                <svg class="panel-corner panel-corner--tl" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+                <svg class="panel-corner panel-corner--tr" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+                <svg class="panel-corner panel-corner--bl" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+                <svg class="panel-corner panel-corner--br" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+
+                <p class="book-cover-eyebrow">The Golden Chapter</p>
+                <div class="book-emblem" aria-hidden="true">❦</div>
+                <h2 class="book-cover-title">A New Chapter Begins…</h2>
+                <div class="gold-divider" aria-hidden="true"><span>✦</span></div>
+                <span class="book-tap-cta">Tap to open book</span>
+              </div>
+            </div>
+            <div class="book-cover-back" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCREEN 9: CLOSING SCREEN
+         ===================================================== -->
+    <section id="screen-closing" class="screen" aria-label="Closing Keepsake" hidden>
+      <!-- Settled Petals & Botanical Frame -->
+      <div class="closing-florals" aria-hidden="true">
+        <svg class="closing-sprig closing-sprig--left" viewBox="0 0 110 130"><use href="#babys-breath-sprig" /></svg>
+        <svg class="closing-sprig closing-sprig--right" viewBox="0 0 110 130"><use href="#babys-breath-sprig" /></svg>
+      </div>
+
+      <div class="luxury-panel luxury-panel--closing">
+        <svg class="panel-corner panel-corner--tl" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+        <svg class="panel-corner panel-corner--tr" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+        <svg class="panel-corner panel-corner--bl" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+        <svg class="panel-corner panel-corner--br" viewBox="0 0 100 75" aria-hidden="true"><use href="#corner-floral" /></svg>
+
+        <p class="closing-script">Forever Golden</p>
+        <h2 class="closing-title">Wishing You Every Joy Ahead</h2>
+        <div class="gold-divider" aria-hidden="true"><span>♡</span></div>
+        <p id="closing-message" class="closing-message"></p>
+
+        <button type="button" id="replay-btn" class="btn-outline-gold">
+          <span>↺ Replay the Experience</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
